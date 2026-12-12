@@ -133,6 +133,7 @@
     img.classList.add('plx');
     parallax.push({ el: img, box: box, amt: amt, top: 0, h: 0 });
   }
+  doc.querySelectorAll('.slogan-band').forEach(function (b) { addParallax(b.querySelector(':scope > img'), b, 0.1); });
   doc.querySelectorAll('.cta-band').forEach(function (b) { addParallax(b.querySelector(':scope > img'), b, 0.14); });
   doc.querySelectorAll('.page-hero.with-img').forEach(function (b) { addParallax(b.querySelector(':scope > img'), b, 0.2); });
   doc.querySelectorAll('.dest').forEach(function (d) { addParallax(d.querySelector('img'), d, 0.08); });

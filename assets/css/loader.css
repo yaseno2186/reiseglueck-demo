@@ -1,28 +1,81 @@
-/* Intro-Ladebildschirm: der Wassertropfen aus water-title.js fällt, fließt zu "Fernweh" und spritzt;
-   danach öffnet sich die Seite kreisförmig aus der Mitte. Einmal pro Sitzung; bei "Bewegung reduzieren" gar nicht. */
-@property --r { syntax: "<length>"; inherits: false; initial-value: -40px; }
+/* Intro-Ladebildschirm "Flugzeugfenster" (assets/js/loader.js).
+   Ein Flugzeugfenster zeigt vier Ausblicke, während ein echter Fortschrittszähler läuft. Danach öffnet sich das Fenster
+   (clip-path) und ist übergangslos der Hero. Einmal pro Sitzung; bei "Bewegung reduzieren" und ohne JS gar nicht.
+   Farben des Ladebildschirms: #509DAB #408A9B #C2CBD5 #6D9AA4 #36758D (+ abgedunkeltes #1E404E aus #36758D). */
 .intro-loader { display: none; }
-html.intro-run .intro-loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 9999; overflow: hidden; cursor: pointer;
-  background: radial-gradient(ellipse 80% 70% at 50% 50%, #14396f 0%, #0e2449 55%, #08162f 100%);
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 40px));
-          mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 40px)); }
-html.intro-run .intro-loader.go { animation: intro-reveal 1.15s cubic-bezier(.65, 0, .35, 1) both; }
-html.intro-run .intro-loader.fade { -webkit-mask-image: none; mask-image: none; }
-html.intro-run .intro-loader.fade.go { animation: intro-fade .7s ease both; }
-@keyframes intro-reveal { from { --r: -40px; } to { --r: 160vmax; } }
-@keyframes intro-fade { to { opacity: 0; } }
-.intro-water { position: relative; padding: 0 16px; }
-.intro-text { margin: 0; text-align: center; color: #fff; font-family: var(--f-display); font-variation-settings: "opsz" 96; font-weight: 700;
-  font-size: clamp(3.6rem, 14vw, 13rem); line-height: .9; letter-spacing: -.02em; }
-.intro-water:not(.has-water) .intro-text { opacity: 0; }
-.intro-water.has-water .intro-text { color: transparent; }
-.intro-water.no-water .intro-text { opacity: 1; transition: opacity .6s ease; }
-.intro-loader .word { position: absolute; left: 0; right: 0; bottom: 14%; margin: 0; text-align: center; color: #bfddf5; opacity: 0;
-  font: 600 .9rem/1 var(--f-display, system-ui, sans-serif); letter-spacing: .32em; text-transform: uppercase; animation: intro-word .8s ease .2s forwards; }
-.intro-loader.go .word { opacity: 0; transition: opacity .3s ease; animation: none; }
-@keyframes intro-word { from { opacity: 0; transform: translateY(8px); } to { opacity: .85; transform: none; } }
+html.intro-run .intro-loader {
+  --il-out: cubic-bezier(.23, 1, .32, 1);
+  --il-io: cubic-bezier(.77, 0, .175, 1);
+  --c-pacific: #509DAB; --c-cyan: #408A9B; --c-slate: #C2CBD5; --c-mist: #6D9AA4; --c-cerulean: #36758D; --c-deep: #1E404E;
+  /* window geometry, set by loader.js (px) */
+  --wl: 0px; --wt: 0px; --wr: 0px; --wb: 0px; --ww: 0px; --wh: 0px; --rx: 0px; --ry: 0px; --rim: 0px; --cx: 70%;
+  display: block; position: fixed; inset: 0; z-index: 9999; overflow: hidden; cursor: pointer; color: #fff; contain: strict;
+  background:
+    radial-gradient(ellipse 46% 74% at var(--cx) 50%, rgba(80, 157, 171, .55) 0%, rgba(64, 138, 155, .32) 38%, rgba(64, 138, 155, 0) 74%),
+    linear-gradient(125deg, #36758D 0%, #2D6277 52%, #1E404E 100%);
+}
 .intro-loader .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* hero waits behind the loader and starts as it opens */
+
+/* metal rim: light slate to misty teal, with a dark seal ring between rim and glass */
+.il-rim { position: absolute; pointer-events: none; opacity: 0; transform: translateY(26px);
+  left: calc(var(--wl) - var(--rim)); top: calc(var(--wt) - var(--rim)); width: calc(var(--ww) + var(--rim) * 2); height: calc(var(--wh) + var(--rim) * 2);
+  border-radius: calc(var(--rx) + var(--rim)) / calc(var(--ry) + var(--rim));
+  background: linear-gradient(160deg, #E6EBF0 0%, #C2CBD5 42%, #6D9AA4 100%);
+  box-shadow: 0 50px 110px rgba(8, 26, 36, .55), 0 14px 30px rgba(8, 26, 36, .3), inset 0 0 0 2px rgba(255, 255, 255, .5);
+  transition: opacity .9s var(--il-out), transform 1.1s var(--il-out); }
+.il-rim::after { content: ""; position: absolute; inset: calc(var(--rim) - 9px);
+  border-radius: calc(var(--rx) + 9px) / calc(var(--ry) + 9px); background: #17323D; box-shadow: inset 0 6px 18px rgba(0, 0, 0, .55); }
+.il-on .il-rim { opacity: 1; transform: none; }
+
+/* glass: the loader's photos, cut to the window shape; the final photo is the hero photo at full size */
+.il-view { position: absolute; inset: 0; opacity: 0; transition: opacity .8s var(--il-out);
+  clip-path: inset(var(--wt) var(--wr) var(--wb) var(--wl) round var(--rx) / var(--ry)); }
+.il-on .il-view { opacity: 1; }
+.il-slide { position: absolute; opacity: 0; transition: opacity .45s var(--il-out); overflow: hidden; }
+.il-slide.il-win { left: var(--wl); top: var(--wt); width: var(--ww); height: var(--wh); }
+.il-slide.il-final { inset: 0; }
+.il-slide.is-on { opacity: 1; }
+.il-slide img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--s0, 1.16)); transform-origin: 50% 50%;
+  transition: transform 1.4s var(--il-out), filter .8s var(--il-out); }
+.il-slide.is-on img { transform: scale(var(--s1, 1.04)); }
+.il-slide.il-first img { filter: blur(14px); }       /* frosted glass that clears */
+.il-slide.il-first.is-on img { filter: none; }
+.il-slide.il-final { --s0: 1.26; --s1: 1.18; }       /* 1.18 = where the hero photo starts its own zoom */
+.il-slide.il-final img { object-position: 62% 88%; }
+.il-slide.il-zoom img { transition: none; animation: hero-zoom 2.8s var(--ease-expo) both; }
+.il-shade { position: absolute; inset: 0; opacity: 0; transition: opacity .9s var(--il-out); pointer-events: none;
+  background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(14, 36, 73, .38), rgba(14, 36, 73, 0) 70%), linear-gradient(180deg, rgba(14, 36, 73, .25) 0%, rgba(14, 36, 73, .05) 30%, rgba(14, 36, 73, .1) 70%, rgba(14, 36, 73, .55) 100%); }
+.il-final-on .il-shade { opacity: 1; }
+.il-fx { position: absolute; pointer-events: none; left: var(--wl); top: var(--wt); width: var(--ww); height: var(--wh); transition: opacity .45s var(--il-out);
+  background: linear-gradient(115deg, rgba(255, 255, 255, .24) 0%, rgba(255, 255, 255, 0) 32%), radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(14, 40, 52, .42) 100%); }
+
+/* copy (left) and HUD (bottom) */
+.il-copy { position: absolute; left: max(5vw, 40px); top: 50%; width: min(38vw, 560px); transform: translateY(-50%); transition: opacity .35s var(--il-out); }
+.il-num { display: block; margin-left: -.04em; font: 800 clamp(110px, 17vw, 250px)/.8 var(--f-display); letter-spacing: -.04em;
+  color: rgba(194, 203, 213, .22); font-variant-numeric: tabular-nums; }
+.il-step { display: block; margin: clamp(18px, 3vh, 34px) 0 14px; font: 500 14px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--c-slate); }
+.il-caps { position: relative; display: block; height: 1.1em; font: 700 clamp(2.4rem, 4.2vw, 4.4rem)/1.1 var(--f-display); letter-spacing: -.015em; }
+.il-cap { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transform: translateY(.35em); transition: opacity .25s var(--il-out), transform .35s var(--il-out); }
+.il-cap.is-on { opacity: 1; transform: none; }
+.il-cap.is-past { transform: translateY(-.35em); }
+.il-hud { position: absolute; left: max(5vw, 40px); right: max(5vw, 40px); bottom: max(5vh, 34px); display: flex; justify-content: space-between; align-items: flex-end;
+  font: 500 13px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #fff; transition: opacity .35s var(--il-out); }
+.il-pct { font-variant-numeric: tabular-nums; }
+.il-bar { position: absolute; left: 0; right: 0; bottom: 26px; height: 2px; background: rgba(194, 203, 213, .28); }
+.il-bar i { position: absolute; inset: 0; background: var(--c-slate); transform: scaleX(0); transform-origin: 0 50%; }
+.il-out .il-copy, .il-out .il-hud { opacity: 0; }
+.il-out .il-rim { opacity: 0; transform: scale(1.06); transition: opacity .45s var(--il-out), transform .6s var(--il-out); }
+.il-out .il-fx { opacity: 0; }
+
+@media (max-width: 767px) {
+  .il-copy { top: auto; bottom: calc(max(5vh, 34px) + 52px); left: 0; right: 0; width: auto; transform: none; text-align: center; }
+  .il-num { display: none; }
+  .il-step { margin: 0 0 10px; }
+  .il-caps { height: 1.1em; font-size: clamp(2.1rem, 9vw, 2.8rem); }
+  .il-cap { left: 0; right: 0; }
+}
+
+/* hero waits behind the loader and starts as the page opens */
 html.intro .hero, html.intro .hero * { animation-play-state: paused !important; }
 .wave-title h1 { animation-delay: .35s !important; }
 @media (prefers-reduced-motion: reduce) { .intro-loader { display: none !important; } }

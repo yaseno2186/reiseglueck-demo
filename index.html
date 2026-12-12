@@ -15,12 +15,12 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/kaushan-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/strand-palmen-1200.webp?v=2" imagesrcset="assets/img/strand-palmen-1200.webp?v=2 1200w, assets/img/strand-palmen-2400.webp?v=2 2400w, assets/img/strand-palmen-3840.webp?v=2 3840w" imagesizes="(max-aspect-ratio: 1449/1000) 145vh, 100vw" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=30">
-<link rel="stylesheet" href="assets/css/loader.css?v=2">
-<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("rg-intro")&&!location.hash)document.documentElement.className+=" intro intro-run"}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/style.css?v=36">
+<link rel="stylesheet" href="assets/css/loader.css?v=7">
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("rg-intro")&&!location.hash){document.documentElement.className+=" intro intro-run";var l=document.createElement("link");l.rel="preload";l.as="image";l.href="assets/img/flug-wolken-1600.webp";l.imageSrcset="assets/img/flug-wolken-800.webp 800w, assets/img/flug-wolken-1600.webp 1600w";l.imageSizes="100vh";document.head.appendChild(l)}}catch(e){}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,8 +43,29 @@
 <body class="has-hero">
 <div class="intro-loader" role="status" aria-label="Seite wird geladen">
   <span class="vh">Seite wird geladen</span>
-  <div class="intro-water" data-water-title aria-hidden="true"><p class="intro-text" data-water-text>Fernweh</p></div>
-  <p class="word" aria-hidden="true">ReiseGlück</p>
+  <div class="il-rim" aria-hidden="true"></div>
+  <div class="il-view" aria-hidden="true">
+    <div class="il-slide il-win il-first"><img alt="" data-src="assets/img/flug-wolken-1600.webp" decoding="async"></div>
+    <div class="il-slide il-win"><img alt="" data-src="assets/img/bucht-mittelmeer-2400.webp" decoding="async"></div>
+    <div class="il-slide il-win"><img alt="" data-src="assets/img/altstadt-gasse-1600.webp" decoding="async"></div>
+    <div class="il-slide il-win"><img alt="" data-src="assets/img/kreuzfahrt-deck-1600.webp" decoding="async"></div>
+    <div class="il-slide il-win"><img alt="" data-src="assets/img/pool-liegen-1600.webp" decoding="async"></div>
+    <div class="il-slide il-win"><img alt="" data-src="assets/img/paar-sonnenuntergang-1600.webp" decoding="async"></div>
+    <div class="il-slide il-win"><img alt="" data-src="assets/img/kueste-tuerkei-1600.webp" decoding="async"></div>
+    <div class="il-slide il-win"><img alt="" data-src="assets/img/strandkoerbe-1600.webp" decoding="async"></div>
+    <div class="il-slide il-win"><img alt="" data-src="assets/img/familie-strand-1600.webp" decoding="async"></div>
+    <div class="il-slide il-win"><img alt="" data-src="assets/img/g-mallorca-1-1600.webp" decoding="async"></div>
+    <div class="il-slide il-win"><img alt="" data-src="assets/img/g-staedtereise-1-1600.webp" decoding="async"></div>
+    <div class="il-slide il-final"><img alt="" data-src="assets/img/strand-palmen-1200.webp?v=2" data-srcset="assets/img/strand-palmen-1200.webp?v=2 1200w, assets/img/strand-palmen-2400.webp?v=2 2400w, assets/img/strand-palmen-3840.webp?v=2 3840w" sizes="(max-aspect-ratio: 1449/1000) 145vh, 100vw" decoding="async"></div>
+    <div class="il-shade"></div>
+    <div class="il-fx"></div>
+  </div>
+  <div class="il-copy" aria-hidden="true">
+    <span class="il-num">00</span>
+    <span class="il-step">01 / 12</span>
+    <span class="il-caps"><span class="il-cap is-on">Abheben.</span><span class="il-cap">Meer.</span><span class="il-cap">Altstadt.</span><span class="il-cap">Kreuzfahrt.</span><span class="il-cap">Pool.</span><span class="il-cap">Abendrot.</span><span class="il-cap">Küste.</span><span class="il-cap">Strandkorb.</span><span class="il-cap">Familie.</span><span class="il-cap">Mallorca.</span><span class="il-cap">Städtetrip.</span><span class="il-cap">Ankommen.</span></span>
+  </div>
+  <div class="il-hud" aria-hidden="true"><span>Ihr Ausblick wird geladen</span><span class="il-pct">000 %</span><div class="il-bar"><i></i></div></div>
 </div>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="site-header">
@@ -55,7 +76,7 @@
     </a>
     <nav class="nav-main" aria-label="Hauptnavigation">
         <a href="reisen">Reisen</a>
-        <a href="preise">Preise</a>
+        <a href="inspiration">Inspiration</a>
         <a href="bewertungen">Bewertungen</a>
         <a href="buchen">Buchen</a>
         <a href="termin">Termin</a>
@@ -76,6 +97,7 @@
       <ol>
           <li><a href="./" aria-current="page">Start</a></li>
           <li><a href="reisen">Reisen</a></li>
+          <li><a href="inspiration">Inspiration</a></li>
           <li><a href="preise">Leistungen & Preise</a></li>
           <li><a href="buchen">Reise buchen</a></li>
           <li><a href="bewertungen">Bewertungen</a></li>
@@ -145,6 +167,14 @@
         <p>Kurzfristig weg? Wir planen auch Abreisen in den nächsten zwei Wochen, günstig und ohne Abstriche bei der Qualität.</p>
       </li>
     </ul>
+  </div>
+</section>
+
+<section class="slogan-band on-dark" aria-labelledby="slogan-title">
+  <img src="assets/img/bucht-mittelmeer-1200.webp" srcset="assets/img/bucht-mittelmeer-1200.webp 1200w, assets/img/bucht-mittelmeer-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="" loading="lazy">
+  <div class="frame">
+    <p class="slogan-script" data-reveal>Ihr Traumurlaub, persönlich geplant</p>
+    <h2 id="slogan-title" data-reveal style="--d:1">„Die Welt wartet auf Sie!“</h2>
   </div>
 </section>
 
@@ -320,6 +350,7 @@
         <h2>Reisen</h2>
         <ul>
           <li><a href="reisen">Angebote und Reiseziele</a></li>
+          <li><a href="inspiration">Inspiration</a></li>
           <li><a href="preise">Leistungen &amp; Preise</a></li>
           <li><a href="buchen?item=lastminute">Last Minute</a></li>
           <li><a href="buchen?item=familie">Familienurlaub</a></li>
@@ -356,10 +387,9 @@
 <script src="data/reviews.js?v=23" defer></script>
 <script src="assets/js/site.js?v=25" defer></script>
 <script src="assets/js/reviews.js?v=23" defer></script>
-<script src="assets/js/water-title.js?v=31" defer></script>
-<script src="assets/js/loader.js?v=2" defer></script>
+<script src="assets/js/loader.js?v=4" defer></script>
 <script src="assets/js/hero-water.js?v=5" defer></script>
 <script src="assets/js/hero-palm.js?v=1" defer></script>
-<script src="assets/js/motion.js?v=24" defer></script>
+<script src="assets/js/motion.js?v=25" defer></script>
 </body>
 </html>
